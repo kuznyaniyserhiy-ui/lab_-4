@@ -1,0 +1,253 @@
+
+:root {
+  --very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+  --font-manrope: 'Manrope', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-manrope);
+  background-color: var(--light-grayish-blue);
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 327px; 
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; 
+}
+
+.card__image {
+  height: 200px;
+  width: 100%;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card__content {
+  padding: 32px;
+  padding-bottom: 20px;
+}
+
+.card__title {
+  color: var(--very-dark-grayish-blue);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.card__text {
+  color: var(--desaturated-dark-blue);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative; 
+  min-height: 40px; 
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: opacity 0.2s;
+}
+
+.author__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.author__name {
+  color: var(--very-dark-grayish-blue);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.author__date {
+  color: var(--grayish-blue);
+}
+
+
+.share-button {
+  background-color: var(--light-grayish-blue);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--desaturated-dark-blue);
+  z-index: 10; 
+  transition: background-color 0.3s;
+}
+
+.share-button:hover {
+    background-color: var(--grayish-blue);
+}
+
+
+.share-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  
+  
+  visibility: hidden; 
+  opacity: 0;
+  
+  
+  position: absolute;
+  background-color: var(--very-dark-grayish-blue);
+  top: -20px;
+  bottom: -20px;
+  left: -32px; 
+  right: -32px;
+  padding-left: 32px;
+  padding-right: 80px; 
+  transition: opacity 0.3s ease;
+}
+
+.share-text {
+  color: var(--grayish-blue);
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+
+.card__footer.active .share-panel {
+  visibility: visible;
+  opacity: 1;
+}
+
+.card__footer.active .share-button {
+  background-color: var(--desaturated-dark-blue);
+  color: white; 
+}
+.share-checkbox {
+  display: none;
+}
+
+
+.share-button {
+  cursor: pointer;
+ 
+  z-index: 20; 
+}
+
+
+.share-checkbox:checked ~ .share-panel {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+.share-checkbox:checked ~ .share-button {
+  background-color: var(--desaturated-dark-blue); 
+  color: white; 
+}
+
+@media (min-width: 768px) {
+  .share-panel {
+    
+     z-index: 10; 
+  }
+  .card {
+    flex-direction: row; 
+    max-width: 730px;
+    overflow: visible;
+  }
+
+  .card__image {
+    width: 285px; 
+    height: auto;
+    flex-shrink: 0;
+  }
+  
+  .card__image img {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+      object-position: left;
+  }
+
+  .card__content {
+    padding: 40px;
+  }
+  
+  .card__title {
+      font-size: 20px;
+  }
+
+  
+  .share-panel {
+    
+    top: auto;
+    bottom: 80px; 
+    left: auto;
+    right: -65px; 
+    width: 248px;
+    border-radius: 10px;
+    padding: 18px 36px;
+    justify-content: center;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    
+    
+    clip-path: none; 
+  }
+  
+
+  .share-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--very-dark-grayish-blue) transparent transparent transparent;
+  }
+
+  
+  .card__footer.active .author {
+      opacity: 1; 
+  }
+  
+  
+  .card__footer.active .share-panel {
+      display: flex;
+  }
+}
